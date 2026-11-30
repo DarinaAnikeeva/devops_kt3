@@ -89,5 +89,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/darinaanikeeva/devops_kt3:latest
+            ghcr.io/darinaanikeeva/devops_kt3:${{ github.sha }}
