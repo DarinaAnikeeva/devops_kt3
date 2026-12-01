@@ -5,7 +5,7 @@ describe('GET /', () => {
     it('should return KT3 App', async () => {
         const response = await request(app).get('/');
         expect(response.status).toBe(200);
-        expect(response.text).toBe('KT3 App');
+        expect(response.text).toBe('Wrong Text');
     });
 });
 
