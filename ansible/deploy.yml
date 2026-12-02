@@ -46,29 +46,25 @@
             update_cache: yes
       when: docker_check.rc != 0
 
-    - name: Ensure Docker service is running
-      service:
-        name: docker
-        state: started
-        enabled: yes
-
     - name: Create deployment directory
       file:
         path: /opt/devops-final
         state: directory
         mode: '0755'
 
-    - name: Copy docker-compose.yml
+    - name: Copy application files
       copy:
-        src: ../docker-compose.yml
-        dest: /opt/devops-final/docker-compose.yml
+        src: "../{{ item }}"
+        dest: "/opt/devops-final/{{ item }}"
         mode: '0644'
-
-    - name: Copy prometheus.yml
-      copy:
-        src: ../prometheus.yml
-        dest: /opt/devops-final/prometheus.yml
-        mode: '0644'
+      loop:
+        - Dockerfile
+        - .dockerignore
+        - app.js
+        - package.json
+        - package-lock.json
+        - docker-compose.yml
+        - prometheus.yml
 
     - name: Start stack with docker compose
       command: docker compose up -d
