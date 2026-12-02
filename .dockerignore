@@ -7,3 +7,5 @@ README.md
 .nyc_output
 coverage
 .eslintrc.json
+.eslintignore
+ansible
